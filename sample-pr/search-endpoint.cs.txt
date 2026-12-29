@@ -1,0 +1,15 @@
+    // Paste inside OrdersController on a new branch. Contains planted bugs.
+    [HttpGet("search")]
+    public IActionResult Search(string email)
+    {
+        Console.WriteLine($"Searching orders for {email}");
+
+        using var db = new SqliteConnection(config.GetConnectionString("Orders"));
+        db.Open();
+
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = $"SELECT COUNT(*) FROM orders WHERE email = '{email}'";
+
+        var count = cmd.ExecuteScalarAsync().Result;
+        return Ok(new { count });
+    }
