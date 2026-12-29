@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "5a5PTILgTjA=",
+  "dgSpecHash": "Rp7nBwYn31w=",
   "success": true,
-  "projectFilePath": "C:\\Work\\2027-AI-App\\content\\2026-12-28-ai-code-review-github-actions\\demo\\OrdersApi\\OrdersApi.csproj",
+  "projectFilePath": "C:\\Work\\repos\\learnsmartcoding\\2027-AI-App\\OrdersApi\\OrdersApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\karth\\.nuget\\packages\\microsoft.data.sqlite\\11.0.1\\microsoft.data.sqlite.11.0.1.nupkg.sha512",
     "C:\\Users\\karth\\.nuget\\packages\\microsoft.data.sqlite.core\\11.0.1\\microsoft.data.sqlite.core.11.0.1.nupkg.sha512",
