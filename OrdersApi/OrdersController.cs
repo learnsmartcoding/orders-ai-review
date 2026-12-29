@@ -20,4 +20,20 @@ public class OrdersController(IConfiguration config) : ControllerBase
         var total = await cmd.ExecuteScalarAsync(ct);
         return total is null ? NotFound() : Ok(new { id, total });
     }
+
+    
+     [HttpGet("search")]
+    public IActionResult Search(string email)
+    {
+        Console.WriteLine($"Searching orders for {email}");
+
+        using var db = new SqliteConnection(config.GetConnectionString("Orders"));
+        db.Open();
+
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = $"SELECT COUNT(*) FROM orders WHERE email = '{email}'";
+
+        var count = cmd.ExecuteScalarAsync().Result;
+        return Ok(new { count });
+    }
 }
